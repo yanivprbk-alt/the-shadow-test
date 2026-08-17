@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content="The Shadow Test — a five-question thought experiment about reality, dimensionality, choice, and what a shadow can know about the place that casts it."/>
+  <meta property="og:title" content="The Shadow Test"/>
+  <meta property="og:description" content="Five questions. No doctrine. No promise. Just one uncomfortable possibility."/>
+  <meta property="og:type" content="website"/>
+  <title>The Shadow Test</title>
+  <style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#0a0a0b;--panel:#121214;--text:#f4f4f2;--muted:#a9a9ae;--line:#2a2a2f;--accent:#f4f4f2}
+body{margin:0;background:
+radial-gradient(circle at 50% -20%,#27272b 0,#0a0a0b 42%),var(--bg);
+color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:920px;margin:auto;padding:0 22px}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.eyebrow{letter-spacing:.24em;font-size:.72rem;color:var(--muted);font-weight:700;margin-bottom:20px}
+h1{font-size:clamp(3rem,10vw,7rem);line-height:.86;letter-spacing:-.06em;margin:0;max-width:900px}
+h2{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.04em;line-height:1.02;margin:12px 0 24px}
+.lead{font-size:clamp(1.1rem,2.4vw,1.45rem);color:#d6d6d8;max-width:630px;line-height:1.55;margin:30px auto}
+button,.linkbtn{font:inherit}
+.primary,.secondary{border-radius:999px;padding:15px 25px;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--accent);color:#0a0a0b;border:1px solid var(--accent);font-weight:800}
+.secondary{background:transparent;color:var(--text);border:1px solid #55555d;margin-left:10px}
+.micro{font-size:.85rem;color:#7f7f86;margin-top:18px}
+.hidden{display:none!important}
+.test{min-height:88vh;padding:9vh 0}
+.progress{height:3px;background:#242429;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:#ececed;transition:width .35s}
+.counter{color:#85858d;font-size:.85rem;margin:24px 0 12px;letter-spacing:.12em}
+.card{background:linear-gradient(180deg,#151518,#101012);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,6vw,58px);box-shadow:0 30px 100px rgba(0,0,0,.28)}
+.question{font-size:clamp(1.7rem,4.8vw,3.5rem);letter-spacing:-.035em;line-height:1.1;margin:0 0 34px}
+.answers{display:grid;gap:12px}.answer{width:100%;text-align:left;background:#0b0b0c;color:#eaeaeb;border:1px solid #333339;padding:17px 18px;border-radius:16px;cursor:pointer;font-size:1rem}
+.answer:hover{border-color:#7d7d86;background:#18181b}
+.reveal{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+.reveal p{max-width:720px;font-size:1.08rem;line-height:1.75;color:#d2d2d5}
+.revealLine{font-size:clamp(1.6rem,4vw,2.8rem)!important;color:#fff!important;font-weight:800;letter-spacing:-.03em}
+.disclaimer{font-size:.92rem!important;color:#94949c!important}
+.riddles{padding:110px 0}.riddles blockquote{font-size:clamp(1.45rem,3.5vw,2.5rem);line-height:1.25;border-left:2px solid #4d4d53;margin:28px 0;padding:4px 0 4px 24px;color:#dedee1}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:#7f7f86;font-size:.9rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#d7d7da}
+@media(max-width:560px){.secondary{margin:12px 0 0}.primary,.secondary{width:100%;text-align:center}.hero{min-height:86vh}}
+
+</style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">A THOUGHT EXPERIMENT</div>
+      <h1>THE SHADOW TEST</h1>
+      <p class="lead">Five questions. No doctrine. No promise. Just one uncomfortable possibility.</p>
+      <button id="startBtn" class="primary">Begin</button>
+      <p class="micro">Nothing is collected. There is no “correct” belief.</p>
+    </section>
+
+    <section id="test" class="test hidden" aria-live="polite">
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="counter" id="counter"></div>
+      <div id="questionCard" class="card"></div>
+    </section>
+
+    <section id="reveal" class="reveal hidden">
+      <div class="eyebrow">YOU REACHED THE EDGE OF THE MODEL</div>
+      <h2>What if the shadow is not <em>inside</em> reality?</h2>
+      <p class="revealLine">What if reality itself is the shadow?</p>
+      <p>
+        <strong>The Place and the Shadow</strong> is a short philosophical exploration of dimensionality,
+        possibility, choice, perception, and the limits of what an observer can know from inside a world.
+      </p>
+      <p class="disclaimer">
+        It is presented as a philosophical model and thought experiment — not as established science,
+        religious doctrine, or a promise about reality.
+      </p>
+      <a class="primary linkbtn" href="https://a.co/d/08SkJFbj" target="_blank" rel="noopener noreferrer">
+        Follow the question
+      </a>
+      <button id="shareBtn" class="secondary">Copy the riddle</button>
+      <p id="copyStatus" class="micro" role="status"></p>
+    </section>
+
+    <section class="riddles">
+      <div class="eyebrow">THE SIGNAL</div>
+      <h2>Three lines to leave behind</h2>
+      <blockquote>What can a shadow know about the place that casts it?</blockquote>
+      <blockquote>If your world were a shadow, where would you stand to see the object?</blockquote>
+      <blockquote>The strangest prison is one whose walls are also your definition of space.</blockquote>
+    </section>
+
+    <footer>
+      <p>The Shadow Test is an idea campaign for <em>The Place and the Shadow</em>.</p>
+      <a href="https://a.co/d/08SkJFbj" target="_blank" rel="noopener noreferrer">Amazon</a>
+    </footer>
+  </main>
+  <script>
+const questions = [
+  {
+    q: "A point can belong to a line. A line can belong to a plane. A plane can belong to volume. What comes after the world you can describe?",
+    a: ["Nothing must come next.", "Another direction.", "Something that may not be directly describable from here."]
+  },
+  {
+    q: "If something larger than your entire world cast a shadow into it, where would you look for the shadow?",
+    a: ["On a wall.", "In the sky.", "Maybe everywhere."]
+  },
+  {
+    q: "Can a shadow contain enough information to prove the complete nature of what casts it?",
+    a: ["Yes.", "No.", "Only partially — and that is the problem."]
+  },
+  {
+    q: "If many possible paths were already present before a decision, what would a choice actually do?",
+    a: ["Create a new possibility.", "Select among possibilities.", "The question itself changes what 'choice' means."]
+  },
+  {
+    q: "What if you have been looking for the shadow in the wrong place?",
+    a: ["Then I would look farther away.", "Then I would change the instrument.", "Then I would question what I call 'the world'."]
+  }
+];
+
+let i = 0;
+const startBtn = document.getElementById("startBtn");
+const test = document.getElementById("test");
+const reveal = document.getElementById("reveal");
+const questionCard = document.getElementById("questionCard");
+const counter = document.getElementById("counter");
+const progressBar = document.getElementById("progressBar");
+
+function render(){
+  counter.textContent = `QUESTION ${i+1} / ${questions.length}`;
+  progressBar.style.width = `${(i/questions.length)*100}%`;
+  const item = questions[i];
+  questionCard.innerHTML = `<h2 class="question">${item.q}</h2><div class="answers">${
+    item.a.map(x=>`<button class="answer">${x}</button>`).join("")
+  }</div>`;
+  document.querySelectorAll(".answer").forEach(btn=>btn.addEventListener("click", next));
+}
+function next(){
+  i++;
+  if(i < questions.length){render(); return;}
+  progressBar.style.width = "100%";
+  setTimeout(()=>{
+    test.classList.add("hidden");
+    reveal.classList.remove("hidden");
+    reveal.scrollIntoView({behavior:"smooth"});
+  },250);
+}
+startBtn.addEventListener("click", ()=>{
+  document.querySelector(".hero").style.display="none";
+  test.classList.remove("hidden");
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+document.getElementById("shareBtn").addEventListener("click", async ()=>{
+  const text = "What can a shadow know about the place that casts it?\n\nTake The Shadow Test: [LINK]";
+  try{
+    await navigator.clipboard.writeText(text);
+    document.getElementById("copyStatus").textContent = "Riddle copied.";
+  }catch(e){
+    document.getElementById("copyStatus").textContent = text;
+  }
+});
+
+</script>
+</body>
+</html>
