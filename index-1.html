@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#070708"/>
+  <meta name="description" content="The Shadow Test — a short philosophical experience about dimensionality, possibility, choice, and the limits of what can be known from inside a world."/>
+  <meta property="og:title" content="The Shadow Test"/>
+  <meta property="og:description" content="Five thresholds. One question: what can a shadow know about the place that casts it?"/>
+  <meta property="og:type" content="website"/>
+  <title>The Shadow Test</title>
+  <style>
+    *{box-sizing:border-box}
+    :root{
+      --bg:#070708;--panel:#0e0e10;--text:#f4f4f2;--muted:#8c8c94;--line:#232329;
+      --soft:#c9c9ce;--max:760px;
+    }
+    html{background:var(--bg);scroll-behavior:smooth}
+    body{
+      margin:0;background:
+      radial-gradient(900px 500px at 50% -15%,rgba(255,255,255,.08),transparent 65%),
+      linear-gradient(#0a0a0c,#070708 40%);
+      color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      min-height:100vh;
+    }
+    button,a{font:inherit}
+    .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .screen{
+      min-height:100svh;display:flex;align-items:center;justify-content:center;
+      padding:56px 0;position:relative;
+    }
+    .hero{text-align:center}
+    .kicker{
+      color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.28em;
+      text-transform:uppercase;margin-bottom:24px
+    }
+    h1{
+      font-size:clamp(3.4rem,12vw,7.6rem);line-height:.82;letter-spacing:-.065em;
+      margin:0 auto;max-width:800px;font-weight:850
+    }
+    .hero p{
+      margin:34px auto 0;max-width:570px;color:#d1d1d5;line-height:1.65;
+      font-size:clamp(1.05rem,2.3vw,1.32rem)
+    }
+    .start,.next,.book{
+      border:0;border-radius:999px;cursor:pointer;text-decoration:none;
+      padding:16px 26px;font-weight:800;transition:transform .16s ease,opacity .16s ease;
+    }
+    .start,.book{background:#f3f3f1;color:#09090a}
+    .start{margin-top:34px;min-width:220px}
+    .start:active,.next:active,.book:active{transform:scale(.985)}
+    .signature{
+      position:absolute;bottom:24px;left:0;right:0;text-align:center;
+      color:#56565d;font-size:.72rem;letter-spacing:.18em
+    }
+
+    #experience{display:none}
+    .stage{
+      min-height:100svh;display:flex;align-items:center;padding:54px 0;
+    }
+    .topline{
+      position:fixed;top:0;left:0;right:0;height:2px;background:#151518;z-index:10
+    }
+    .topline span{display:block;height:100%;background:#f1f1ef;width:0;transition:width .55s cubic-bezier(.2,.8,.2,1)}
+    .stage-inner{width:100%}
+    .threshold{
+      color:#6f6f77;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+      margin-bottom:26px
+    }
+    .statement{
+      font-size:clamp(2.45rem,8vw,5.8rem);
+      line-height:.98;letter-spacing:-.055em;font-weight:820;margin:0;
+      text-wrap:balance;
+    }
+    .statement .dim{color:#777780}
+    .sub{
+      max-width:600px;color:#a8a8af;font-size:1rem;line-height:1.72;margin:28px 0 0
+    }
+    .next{
+      margin-top:42px;background:transparent;color:#ededee;border:1px solid #37373d;
+      padding:14px 22px
+    }
+    .next:hover{border-color:#74747c}
+    .fade{animation:fade .5s ease both}
+    @keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+    #reveal{display:none}
+    .reveal-copy{max-width:720px}
+    .reveal-copy .pre{
+      color:#818189;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:26px
+    }
+    .reveal-copy h2{
+      margin:0;font-size:clamp(3rem,10vw,7rem);line-height:.9;letter-spacing:-.06em;
+      text-wrap:balance
+    }
+    .reveal-copy h2 em{font-style:normal;color:#818189}
+    .reveal-copy .line{
+      font-size:clamp(1.4rem,4vw,2.35rem);font-weight:720;line-height:1.22;
+      margin:34px 0 0;max-width:680px
+    }
+    .reveal-copy .note{
+      margin-top:32px;color:#a5a5ad;line-height:1.75;max-width:650px;font-size:.98rem
+    }
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .ghost{
+      border:1px solid #3a3a40;background:transparent;color:#ededee;border-radius:999px;
+      padding:15px 24px;cursor:pointer
+    }
+    .brand{
+      margin-top:66px;padding-top:28px;border-top:1px solid var(--line);
+      display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap
+    }
+    .bookname{font-size:1.16rem;font-weight:800;letter-spacing:-.02em}
+    .brand small{color:#606068;display:block;margin-top:5px}
+    #copyStatus{color:#777780;font-size:.82rem;margin-top:12px;min-height:1.1em}
+    @media(max-width:560px){
+      .wrap{width:min(var(--max),calc(100% - 34px))}
+      .screen,.stage{padding-top:68px;padding-bottom:58px}
+      .statement{font-size:clamp(2.35rem,12vw,4.15rem)}
+      .next,.start,.book,.ghost{width:100%;text-align:center}
+      .actions{display:grid;width:100%}
+      .brand{align-items:flex-start}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+    }
+  </style>
+</head>
+<body>
+  <section id="intro" class="screen">
+    <div class="wrap hero fade">
+      <div class="kicker">A thought experiment</div>
+      <h1>THE SHADOW<br/>TEST</h1>
+      <p>Do not answer anything. Just follow the model until the place where description stops.</p>
+      <button class="start" id="startBtn">Enter</button>
+    </div>
+    <div class="signature">NCRDM · THE PLACE AND THE SHADOW</div>
+  </section>
+
+  <main id="experience">
+    <div class="topline"><span id="bar"></span></div>
+    <section class="stage">
+      <div class="wrap stage-inner fade" id="stageInner"></div>
+    </section>
+  </main>
+
+  <section id="reveal" class="screen">
+    <div class="wrap reveal-copy fade">
+      <div class="pre">The edge of the model</div>
+      <h2>What if the shadow is not <em>inside</em> the world?</h2>
+      <p class="line">What if the world itself is the shadow?</p>
+      <p class="note">
+        <strong>The Place and the Shadow</strong> develops this idea as a philosophical model:
+        a way to think about dimensionality, possibility, choice, perception, and the limits of what an observer can know from within reality.
+        It is not presented as established science or religious doctrine.
+      </p>
+      <div class="actions">
+        <a class="book" href="https://a.co/d/08SkJFbj" target="_blank" rel="noopener noreferrer">Follow the question</a>
+        <button class="ghost" id="shareBtn">Copy the signal</button>
+      </div>
+      <div id="copyStatus" aria-live="polite"></div>
+
+      <div class="brand">
+        <div>
+          <div class="bookname">THE PLACE AND THE SHADOW</div>
+          <small>Where Are We, and Where Are We Headed?</small>
+        </div>
+        <small>NCRDM</small>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const stages = [
+      {
+        label: "Threshold I",
+        text: "A point belongs to a line.<br><span class='dim'>But the point does not contain the line.</span>",
+        sub: "A lower place can exist within a larger one without being able to describe the larger one in full."
+      },
+      {
+        label: "Threshold II",
+        text: "A line belongs to a plane.<br><span class='dim'>A plane belongs to volume.</span>",
+        sub: "Each step can contain the characteristics below it while adding something the lower place cannot reproduce from inside itself."
+      },
+      {
+        label: "Threshold III",
+        text: "At some point, description reaches its own boundary.",
+        sub: "Beyond that boundary, a higher place may be inferred only through what it leaves available below."
+      },
+      {
+        label: "Threshold IV",
+        text: "If many possibilities are already present,<br><span class='dim'>choice does not have to create them.</span>",
+        sub: "It may determine which already-present possibility becomes fixed in the world we experience."
+      },
+      {
+        label: "Threshold V",
+        text: "You keep looking for the shadow <span class='dim'>inside</span> reality.",
+        sub: "That may be the wrong place to look."
+      }
+    ];
+
+    let i = 0;
+    const intro = document.getElementById("intro");
+    const experience = document.getElementById("experience");
+    const stageInner = document.getElementById("stageInner");
+    const bar = document.getElementById("bar");
+    const reveal = document.getElementById("reveal");
+
+    function renderStage(){
+      const s = stages[i];
+      bar.style.width = `${(i / stages.length) * 100}%`;
+      stageInner.className = "wrap stage-inner fade";
+      stageInner.innerHTML = `
+        <div class="threshold">${s.label}</div>
+        <h2 class="statement">${s.text}</h2>
+        <p class="sub">${s.sub}</p>
+        <button class="next">${i === stages.length - 1 ? "Cross the threshold" : "Continue"}</button>
+      `;
+      stageInner.querySelector(".next").addEventListener("click", nextStage);
+    }
+
+    function nextStage(){
+      i++;
+      if(i < stages.length){
+        stageInner.classList.remove("fade");
+        void stageInner.offsetWidth;
+        renderStage();
+        window.scrollTo({top:0,behavior:"smooth"});
+        return;
+      }
+      bar.style.width = "100%";
+      experience.style.display = "none";
+      reveal.style.display = "flex";
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    document.getElementById("startBtn").addEventListener("click", ()=>{
+      intro.style.display = "none";
+      experience.style.display = "block";
+      i = 0;
+      renderStage();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async ()=>{
+      const url = "https://ncrdm.github.io/the-shadow-test/";
+      const text = `What can a shadow know about the place that casts it?\n\n${url}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copyStatus").textContent = "Signal copied.";
+      }catch(e){
+        document.getElementById("copyStatus").textContent = text;
+      }
+    });
+  </script>
+</body>
+</html>
